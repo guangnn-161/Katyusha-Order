@@ -1,0 +1,33 @@
+.settings-card.tg-settings {
+  max-width: 820px;
+  gap: 16px;
+  font-size: var(--text-table);
+  line-height: 1.55;
+}
+.tg-settings :is(p,h3,dl,dd) { margin: 0; }
+.tg-settings .tg-info, .tg-settings dt { color: var(--mut); }
+.tg-settings .tg-info { font-size: var(--text-label); }
+.tg-settings header { align-items: center; }
+.tg-settings header button { margin-left: auto; }
+.tg-settings dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr));
+  gap: 14px;
+  padding: 14px;
+  background: var(--faint);
+  border-block: 1px solid var(--line);
+}
+.tg-settings dt { font-size: var(--text-label); margin-bottom: 3px; }
+.tg-settings h3 { font-size: inherit; font-weight: 600; }
+.tg-settings .tg-linked { color: var(--ok); }
+.tg-settings [role=alert] { color: var(--warn); }
+.tg-settings code { font-family: var(--mono); color: var(--acc); }
+.tg-settings label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+.tg-settings input { accent-color: var(--acc); margin: 0; }
+.tg-settings .tg-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.tg-settings .tg-actions .btn { min-height: 34px; }
+.tg-settings .btn:disabled { cursor: default; }
+.tg-settings [role=status]:empty { display: none; }
+
+
+.tg-settings :is(dd, .tg-status, [role=alert]) { overflow-wrap: anywhere; }

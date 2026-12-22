@@ -1,0 +1,59 @@
+.qg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.qg-stack, .qg-panel, .qg-card {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+}
+.qg-panel, .qg-card {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.qg-card { background: var(--surface-2); }
+.qg-panel[hidden] { display: none; }
+.qg-form, .qg-grid, .qg-steps, .qg-pillars, .qg-buckets, .qg-rungs, .qg-guards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--qg-column, 13rem)), 1fr));
+  align-items: start;
+  gap: var(--sp-3);
+}
+.qg-steps, .qg-rungs { padding-inline-start: 1.75rem; margin: 0; }
+.qg-steps > li, .qg-rungs > li { display: list-item; }
+.qg-steps > li > *, .qg-rungs > li > * { margin-block-end: var(--sp-2); }
+.qg-rungs { --qg-column: 17rem; }
+.qg-pillars, .qg-buckets { --qg-column: 9rem; }
+.qg-guards { --qg-column: 14rem; }
+.qg-form label, .qg-stack > label, .qg-panel > label, .qg-card > label { display: grid; gap: var(--sp-1); }
+.qg-form .qg-span { grid-column: 1 / -1; }
+.qg-form .qg-check { display: flex; align-items: center; gap: var(--sp-2); }
+.qg-form fieldset { min-inline-size: 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.qg-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--sp-1) var(--sp-3);
+}
+.qg-facts dt { font-weight: 600; }
+.qg-facts dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.quality-guards table { min-inline-size: 34rem; }
+
+.qg-state { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-3); background: var(--surface); }
+.qg-state > button { margin-block-start: var(--sp-1); }
+.qg-state[data-state='empty'] { border-style: dashed; color: var(--mut); }
+.qg-state[data-state='loading'] { border-inline-start: 3px solid var(--acc); }
+.qg-state[data-state='incomplete'] { border-inline-start: 3px solid var(--warn); background: var(--warn-weak); }
+.qg-state[data-state='error'] { border-inline-start: 3px solid var(--bad); background: var(--bad-weak); }
+.qg-prose { white-space: pre-wrap; }
+.qg-metric { font: 600 var(--text-title)/var(--lh-body) var(--mono); }
+
+@media (max-width: 40rem) {
+  .qg-facts { grid-template-columns: minmax(0, 1fr); }
+  .qg-facts dd + dt { margin-block-start: var(--sp-1); }
+}

@@ -1,0 +1,54 @@
+.ops-center :where(ul, ol) { margin-block: 0; padding-inline-start: 1.5rem; }
+
+.ops-center button[aria-pressed='true'] {
+  border-color: var(--acc-line);
+  background: var(--acc-weak);
+  box-shadow: inset 0 -2px var(--acc);
+}
+
+.ops-center fieldset { min-inline-size: 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.ops-center label { display: grid; gap: var(--sp-1); min-inline-size: 0; }
+.ops-center .ops-check { display: flex; align-items: center; gap: var(--sp-2); }
+.ops-check input { flex-shrink: 0; }
+.ops-stack, .ops-card {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+}
+.ops-card {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.ops-grid, .ops-form, .ops-metrics {
+  display: grid;
+  align-items: start;
+  gap: var(--sp-3);
+}
+.ops-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.ops-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.ops-metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.ops-span { grid-column: 1 / -1; }
+.ops-actions { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2); }
+.ops-facts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-1) var(--sp-3); }
+.ops-facts dt { font-weight: 600; }
+.ops-facts dd { font-variant-numeric: tabular-nums; }
+.ops-facts dd, .ops-link-reason, .ops-evidence { overflow-wrap: anywhere; }
+.ops-link-reason { color: var(--mut); }
+
+.ops-center table { min-inline-size: 28rem; }
+
+.ops-state { border: 1px solid var(--line); display: grid; justify-items: start; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--radius); background: var(--surface); }
+.ops-state .ops-actions { margin-block-start: var(--sp-2); }
+.ops-state[data-state='LOADING'] { border-inline-start: 3px solid var(--acc); }
+.ops-state[data-state='EMPTY'] { border-style: dashed; }
+.ops-state[data-state='INCOMPLETE'] { border-inline-start: 3px solid var(--warn); background: var(--warn-weak); }
+.ops-state:is([data-state='BLOCKED'], [data-state='ERROR']) { border-inline-start: 3px solid var(--bad); background: var(--bad-weak); }
+
+@media (max-width: 40rem) {
+  .ops-facts { grid-template-columns: minmax(0, 1fr); }
+  .ops-facts dd + dt { margin-block-start: var(--sp-1); }
+}

@@ -1,0 +1,104 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0D1520;
+  --bg-2: #101C29;
+  --surface: #142332;
+  --surface-2: #1A2D3E;
+  --faint: #233649;
+  --fg: #F0F6FA;
+  --mut: #B3C5D3;
+  --mut-2: #A5BACA;
+  --acc: #6DE2C0;
+  --acc-2: #8EEDD0;
+  --acc-fg: #092620;
+  --acc-weak: #193A36;
+  --acc-line: #6DE2C0;
+  --ok: #7DDEA6;
+  --warn: #F7CC7B;
+  --bad: #FFABAC;
+  --info: #A9CCFF;
+  --bad-fg: #1C0D12;
+  --ok-weak: #1B352B;
+  --warn-weak: #392E1B;
+  --bad-weak: #3F272E;
+  --info-weak: #193548;
+  --line: #748FA8;
+  --line-2: #89A2B8;
+  --focus: #A9CCFF;
+  --focus-on-fill: #092620;
+  --scroll-thumb: #89A2B8;
+  --scroll-thumb-hover: #B3C5D3;
+  --scroll-track: #172838;
+
+  --sans: "Instrument Sans", "Segoe UI", system-ui, Arial, sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --leading: 1.45;
+  --leading-prose: 1.55;
+
+  --text-body: 0.9375rem;
+  --text-table: 0.875rem;
+  --text-label: 0.8125rem;
+  --text-section: 1rem;
+  --text-title: 1.75rem;
+  --pad-cell-block: 0.375rem;
+  --pad-cell-inline: 0.625rem;
+
+  --header-h: 62px;
+  --sidebar-w: 220px;
+  --sidebar-rail-w: 52px;
+  --target-min: 36px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 4px;
+  --tap: 120ms ease-out;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --ring: 0 0 0 var(--focus-width) var(--focus);
+
+  /* Compatibility for existing surfaces that still reference elevation. */
+  --shadow: none;
+  --shadow-sm: none;
+}
+
+:root[data-density="comfortable"] {
+  --text-body: 1rem;
+  --text-table: 0.9375rem;
+  --text-label: 0.8125rem;
+  --text-section: 1.125rem;
+  --text-title: 2rem;
+  --pad-cell-block: 0.5rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F2F6F8;
+  --bg-2: #EAF1F4;
+  --surface: #FFFFFF;
+  --surface-2: #E9F1F4;
+  --faint: #DFEAEE;
+  --fg: #102334;
+  --mut: #435968;
+  --mut-2: #506678;
+  --acc: #006454;
+  --acc-2: #005245;
+  --acc-fg: #FFFFFF;
+  --acc-weak: #DCEFE8;
+  --acc-line: #006454;
+  --ok: #14623B;
+  --warn: #785000;
+  --bad: #962D3B;
+  --info: #2459A8;
+  --bad-fg: #FFFFFF;
+  --ok-weak: #DFEFE5;
+  --warn-weak: #F7EDDB;
+  --bad-weak: #F7E5E8;
+  --info-weak: #E4EDF9;
+  --line: #5C7284;
+  --line-2: #526879;
+  --focus: #2459A8;
+  --focus-on-fill: #FFFFFF;
+  --scroll-thumb: #5C7284;
+  --scroll-thumb-hover: #435968;
+  --scroll-track: #DFEAEE;
+}

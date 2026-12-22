@@ -1,0 +1,91 @@
+# =============================================================================
+# Personal state, credentials, databases & runtime logs (NEVER commit)
+# =============================================================================
+.env
+.env.*
+!.env.example
+/data/
+secrets/
+session.pkl
+ace.log
+ace_studio.log
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.wal
+*.shm
+*.pkl
+*.key
+*.pem
+
+# External local modules
+backend/vendor/ace_lib.py
+backend/vendor/helpful_functions.py
+
+# =============================================================================
+# Maintainer / private deployment tokens & configs
+# =============================================================================
+update_token.txt
+support_token.txt
+support_url.txt
+update_url.txt
+trusted_release_keys.json
+.ace_studio_keys/
+.ace_studio_keys.zip
+
+# =============================================================================
+# Python / Node / Build / Test / IDE artifacts
+# =============================================================================
+.venv/
+venv/
+backend/.venv/
+backend/.venv-imported/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.ipynb_checkpoints/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-*/
+frontend/.vite/
+*.tsbuildinfo
+
+# Packaging / frozen artifacts
+/release/
+/ace-studio/
+/ACE-Studio-*.zip
+/ACE Studio.zip
+pyi_dist/
+pyi_work/
+pyi_spec/
+nuitka_build/
+_ace_entry.build/
+*.zip
+*.tmp
+*.swp
+*~
+.wave4c-test-root/
+
+# Notebook / run outputs
+alphas_*.py
+simulation_results/
+alphas_pnl/
+yearly_stats/
+
+# Editor / OS junk
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

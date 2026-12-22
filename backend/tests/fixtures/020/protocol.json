@@ -1,0 +1,145 @@
+{
+  "now": 1000,
+  "accepted": [
+    {
+      "version": 20,
+      "kind": "request",
+      "request_id": "1",
+      "operation": "preview",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "",
+      "body": {}
+    },
+    {
+      "version": 20,
+      "kind": "response",
+      "request_id": "1",
+      "operation": "preview",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "",
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "version": 20,
+      "kind": "request",
+      "request_id": "1",
+      "operation": "brain.poll",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "fake-run",
+      "body": {
+        "account_scope": "fake-A",
+        "session_epoch": 7,
+        "controller_revision": 1,
+        "run_id": "fake-run",
+        "args": {
+          "receipt": "sim-1"
+        }
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "version": 19,
+      "kind": "request",
+      "request_id": "1",
+      "operation": "preview",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "",
+      "body": {}
+    },
+    {
+      "version": 20,
+      "kind": "request",
+      "request_id": "1",
+      "operation": "brain.submit",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "",
+      "body": {}
+    },
+    {
+      "version": 20,
+      "kind": "request",
+      "request_id": "1",
+      "operation": "preview",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 999,
+      "run_id": "",
+      "body": {}
+    },
+    {
+      "version": 20,
+      "kind": "request",
+      "request_id": "1",
+      "operation": "preview",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "",
+      "body": {
+        "account_scope": "fake-B"
+      }
+    },
+    {
+      "version": 20,
+      "kind": "error",
+      "request_id": "1",
+      "operation": "preview",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "",
+      "body": {
+        "code": "trace"
+      }
+    },
+    {
+      "version": 20,
+      "kind": "request",
+      "request_id": "1",
+      "operation": "preview",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "",
+      "body": {
+        "response": {
+          "cookie": "fake"
+        }
+      }
+    },
+    {
+      "version": 20,
+      "kind": "request",
+      "request_id": "1",
+      "operation": "preview",
+      "account_scope": "fake-A",
+      "session_epoch": 7,
+      "controller_revision": 1,
+      "deadline": 1060,
+      "run_id": "",
+      "body": null
+    }
+  ]
+}

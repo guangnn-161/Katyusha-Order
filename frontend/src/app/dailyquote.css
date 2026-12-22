@@ -1,0 +1,75 @@
+/* Reminder ribbon with a terminal status tint for each theme. */
+.dq {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  font-size: var(--text-table);
+  line-height: 1.4;
+  color: var(--fg);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  min-height: 20px;}
+
+.dq-mark {
+  color: var(--acc);
+  font-size: var(--text-label);
+  flex: 0 0 auto;}
+
+.dq-text {
+  font-weight: 500;
+  letter-spacing: .1px;
+  min-width: 0;}
+
+.dq-by {
+  color: var(--mut);
+  font-size: var(--text-label);
+  font-style: italic;
+  min-width: 0;
+  animation: dq-fade .5s ease both;
+}
+
+/* Theme tag pinned to the right end of the ribbon, coloured per theme. */
+.dq-tag {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: var(--text-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .9px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  animation: dq-fade .5s ease both;
+}
+.dq-boldness .dq-tag { color: var(--bad); background: var(--bad-weak); }
+.dq-choices  .dq-tag { color: var(--warn); background: var(--warn-weak); }
+.dq-research .dq-tag { color: var(--acc); background: var(--acc-weak); }
+.dq-teamwork .dq-tag { color: var(--ok); background: var(--ok-weak); }
+.dq-together .dq-tag { color: var(--info); background: var(--info-weak); }
+
+/* Blinking type caret, only present while the once-a-day reveal is typing. */
+.dq-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--acc);
+  animation: dq-blink 1s step-end infinite;
+}
+
+@keyframes dq-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes dq-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Theme washes — a faint left-edge accent so different themes feel distinct without shouting. */
+.dq-boldness { box-shadow: inset 3px 0 0 var(--bad); }
+.dq-choices  { box-shadow: inset 3px 0 0 var(--warn); }
+.dq-research { box-shadow: inset 3px 0 0 var(--acc); }
+.dq-teamwork { box-shadow: inset 3px 0 0 var(--ok); }
+.dq-together { box-shadow: inset 3px 0 0 var(--info); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dq-caret, .dq-by { animation: none; }
+}

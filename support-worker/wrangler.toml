@@ -1,0 +1,9 @@
+name = "ace-support"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Secrets are NEVER stored here or shipped in ACE:
+#   wrangler secret put TG_TOKEN
+#   wrangler secret put TG_CHAT
+# For stronger production abuse protection, also configure a Cloudflare account-level
+# rate-limit rule/WAF rule for this Worker route.

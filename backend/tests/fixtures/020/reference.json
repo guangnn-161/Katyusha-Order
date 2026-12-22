@@ -1,0 +1,298 @@
+{
+  "legacy": {
+    "input_digest": "a97ac54dcead565894e6c5d28818fbbc482dbbd4f7c1a17db6e2240539d595bc",
+    "settings": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "pyramid": null,
+      "require_pyramid_check": false,
+      "datasets": [
+        "fixture_a",
+        "fixture_b"
+      ],
+      "neutralization": "INDUSTRY",
+      "window": 22,
+      "windows": [
+        5,
+        10,
+        22,
+        44,
+        88,
+        176
+      ],
+      "rounds": 1,
+      "seeds": 100,
+      "concurrency": 4,
+      "probe_batch_size": 10,
+      "backfill_window": 22,
+      "smoothing_window": null,
+      "template_set": "legacy",
+      "mixed_datasets": false,
+      "mutations_enabled": false,
+      "mutation_probability": 0.3,
+      "rng_seed": 311,
+      "research_only": false,
+      "extra_control": false,
+      "pruning_enabled": false,
+      "search_seeds": 1,
+      "search_budget_per_seed": 20000,
+      "search_max_workers": 3,
+      "candidate_limit": 20,
+      "combination_mode": "legacy"
+    },
+    "seeds": [
+      441141317
+    ],
+    "summary": {
+      "probes": 100,
+      "candidates": 20,
+      "groups": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "probe_digest": "343796f379a84937593598216d83d658369e1ea3d06256b5ae475dc4cf46dc2f",
+      "shortlist": [
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 176)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 22)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 88)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_122, 22), 88)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_100, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 22)), 0.5), subtract(rank(ts_delta(ts_backfill(fixture_a_059, 22), 44)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_a_126, 22), 10)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 10)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 176)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 88)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 176)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 5)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_a_027, 22), 88)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_a_126, 22), 44)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 176)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 10)), 0.5), subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 176)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_122, 22), 88)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_a_027, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_a_126, 22), 44)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_100, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_122, 22), 88)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 88)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 5)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 176)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 5)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 44)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 5)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 88)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_a_126, 22), 10)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 88)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_a_027, 22), 44)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 5)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_122, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 176)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 176)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 88)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 5)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 22)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 44)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 176)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_rank(ts_backfill(fixture_a_024, 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(fixture_a_051, 22), 176)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 44)), 0.5), subtract(rank(ts_zscore(ts_backfill(vec_avg(fixture_a_007), 22), 88)), 0.5), filter=true)",
+          "decay": 8
+        }
+      ]
+    }
+  },
+  "neworder": {
+    "input_digest": "49f4db67db1a866dc37160ece364eb40ac723bf59779da55d691fce9cfaa1cec",
+    "settings": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "pyramid": null,
+      "require_pyramid_check": false,
+      "datasets": [
+        "fixture_a",
+        "fixture_b"
+      ],
+      "neutralization": "INDUSTRY",
+      "window": 22,
+      "windows": [
+        5,
+        10,
+        22,
+        44,
+        88,
+        176
+      ],
+      "rounds": 1,
+      "seeds": 100,
+      "concurrency": 4,
+      "probe_batch_size": 10,
+      "backfill_window": 22,
+      "smoothing_window": null,
+      "template_set": "legacy",
+      "mixed_datasets": true,
+      "mutations_enabled": false,
+      "mutation_probability": 0.3,
+      "rng_seed": 311,
+      "research_only": false,
+      "extra_control": false,
+      "pruning_enabled": false,
+      "search_seeds": 3,
+      "search_budget_per_seed": 20000,
+      "search_max_workers": 3,
+      "candidate_limit": 20,
+      "combination_mode": "neworder"
+    },
+    "seeds": [
+      441141317,
+      912800736,
+      1883025114
+    ],
+    "summary": {
+      "probes": 100,
+      "candidates": 20,
+      "groups": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "probe_digest": "343796f379a84937593598216d83d658369e1ea3d06256b5ae475dc4cf46dc2f",
+      "shortlist": [
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_012, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_021, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_036, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delta(ts_backfill(fixture_a_059, 22), 10)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 10)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_001, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_004, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_022, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_048, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 44)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_001, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(vec_avg(fixture_b_007), 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 10)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_070, 22), 44)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_014, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_021, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_036, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 10)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_036, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delta(ts_backfill(fixture_a_059, 22), 10)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_013, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_032, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 10)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_022, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 10)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_012, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 176)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_delta(ts_backfill(fixture_a_059, 22), 10)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 10)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_004, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 10)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_004, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_048, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 44)), 0.5), subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 5)), 0.5), subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 10)), 0.5), subtract(rank(ts_delay(ts_backfill(fixture_a_093, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_048, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 176)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_025, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_038, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 10)), 0.5), subtract(rank(ts_delta(ts_backfill(fixture_a_059, 22), 10)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_013, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_025, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_av_diff(ts_backfill(fixture_a_124, 22), 10)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 5)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_001, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_012, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_025, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_038, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_084, 22), 10)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_006, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_020, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_044, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        },
+        {
+          "expr": "add(subtract(rank(ts_arg_max(ts_backfill(fixture_a_064, 22), 44)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_100, 22), 88)), 0.5), subtract(rank(ts_decay_linear(ts_backfill(fixture_a_115, 22), 88)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_002, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_020, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_021, 22), 22)), 0.5), subtract(rank(ts_mean(ts_backfill(fixture_b_030, 22), 22)), 0.5), filter=true)",
+          "decay": 8
+        }
+      ]
+    }
+  }
+}

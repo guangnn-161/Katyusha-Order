@@ -1,0 +1,154 @@
+.alpha-dossier,
+.alpha-watchlist {
+  --dossier-accent: var(--acc);
+  --dossier-border: var(--line);
+  --dossier-surface: var(--surface-2);
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(.alpha-dossier, .alpha-watchlist) a { color: var(--dossier-accent); }
+
+:is(.alpha-dossier, .alpha-watchlist) :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.dossier-section,
+.dossier-phase {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: clamp(10px, 2vw, 16px);
+  border: 1px solid var(--dossier-border);
+  border-radius: 8px;
+}
+
+.dossier-actions,
+.dossier-evidence,
+.watchlist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dossier-evidence { font-size: var(--text-label); }
+
+.dossier-phase-grid,
+.dossier-metrics,
+.watchlist-filters {
+  display: grid;
+  gap: 10px;
+}
+
+.dossier-phase-grid { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.dossier-metrics { grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); }
+.watchlist-filters { grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr)); }
+
+.watchlist-filters > * { min-inline-size: 0; }
+
+.dossier-formula,
+.dossier-lineage code,
+.watchlist-table code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dossier-formula {
+  padding: 8px;
+  background: var(--dossier-surface);
+  border-radius: 6px;
+}
+
+.dossier-plot {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  color: var(--dossier-accent);
+}
+
+.dossier-pnl-line,
+.dossier-zero-line {
+  fill: none;
+  stroke: currentColor;
+  vector-effect: non-scaling-stroke;
+}
+
+.dossier-pnl-line { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dossier-zero-line { stroke-dasharray: 4 3; stroke: var(--line); }
+.dossier-pnl-point { fill: currentColor; }
+
+.dossier-scroll,
+.watchlist-scroll {
+  overflow: auto;
+  max-block-size: min(60dvh, 36rem);
+  border-block: 1px solid var(--line);
+}
+
+:is(.dossier-scroll, .watchlist-scroll):focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+:is(.dossier-table, .watchlist-table) th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--surface-2);
+}
+
+.dossier-table,
+.watchlist-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+:is(.dossier-table, .watchlist-table) :is(th, td) {
+  padding: 8px;
+  border-block-end: 1px solid var(--dossier-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.dossier-table td:first-child { overflow-wrap: anywhere; }
+.watchlist-table td:last-child { min-inline-size: 135px; }
+
+.dossier-status {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid var(--dossier-border);
+  border-inline-start: 3px solid var(--status-accent, var(--line));
+  border-radius: 4px;
+  background: var(--status-tint, var(--dossier-surface));
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.dossier-status.pass { --status-accent: var(--ok); --status-tint: var(--ok-weak); }
+.dossier-status.warning { --status-accent: var(--warn); --status-tint: var(--warn-weak); }
+.dossier-status.fail { --status-accent: var(--bad); --status-tint: var(--bad-weak); }
+.dossier-status.pending { --status-accent: var(--info); --status-tint: var(--info-weak); }
+.dossier-status.error { --status-accent: var(--bad); --status-tint: var(--bad-weak); }
+.dossier-status.unmeasured { --status-accent: var(--line-2); }
+
+.dossier-timeline {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.dossier-timeline > li { overflow-wrap: anywhere; }
+
+.dossier-empty,
+.dossier-missing {
+  margin-block: 8px;
+  padding: 8px;
+  border-inline-start: 2px solid var(--dossier-border);
+  background: var(--dossier-surface);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  :is(.dossier-table, .watchlist-table) :is(th, td) { padding: 6px; }
+  .watchlist-filters { grid-template-columns: minmax(0, 1fr); }
+}

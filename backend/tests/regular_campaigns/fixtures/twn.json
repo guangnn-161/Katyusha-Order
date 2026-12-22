@@ -1,0 +1,85 @@
+{
+  "profile": {
+    "owner": "fixture-account",
+    "region": "TWN",
+    "kind": "REGULAR",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "TWN",
+      "universe": "TOP500",
+      "delay": 1,
+      "neutralization": "INDUSTRY",
+      "decay": 4,
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "testPeriod": "P0Y0M0D",
+      "maxTrade": "OFF",
+      "visualization": false
+    },
+    "version": "catalog-fixture-1",
+    "fields": [
+      "close",
+      "volume",
+      "open",
+      "high",
+      "low",
+      "vwap"
+    ]
+  },
+  "pool": {
+    "version": "twn-fixture-1",
+    "expressions": [
+      "rank(close)",
+      "rank(close)",
+      "rank(volume)",
+      "close / close",
+      "close - close",
+      "rank(vwap)",
+      "rank(high)"
+    ]
+  },
+  "periods": {
+    "train": [
+      "2022-01-03",
+      "2022-01-04",
+      "2022-01-05"
+    ],
+    "validation": [
+      "2023-01-03",
+      "2023-01-04",
+      "2023-01-05"
+    ],
+    "final": [
+      "2024-01-02",
+      "2024-01-03",
+      "2024-01-04"
+    ]
+  },
+  "account_regions": {
+    "fixture-account": [
+      "TWN",
+      "USA"
+    ],
+    "second-account": [
+      "TWN",
+      "EUR"
+    ]
+  },
+  "receipts": {
+    "group": "SYNTH-G01",
+    "children": [
+      "SYNTH-C01",
+      "SYNTH-C02"
+    ],
+    "source": "fixture"
+  },
+  "historical": [
+    {
+      "expression": "rank(vwap)",
+      "source": "fixture-history",
+      "status": "COMPLETED"
+    }
+  ]
+}

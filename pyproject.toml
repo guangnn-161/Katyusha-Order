@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+pythonpath = ["backend", "backend/vendor"]
+testpaths = ["backend/tests"]
+addopts = "-ra"
+filterwarnings = [
+  "error::DeprecationWarning",
+  "error::ResourceWarning",
+  "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["backend/app"]
+branch = true

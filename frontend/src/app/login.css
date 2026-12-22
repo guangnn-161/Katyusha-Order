@@ -1,0 +1,113 @@
+.auth-landing {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  grid-template-areas: "intro sign-in";
+  align-content: center;
+  align-items: start;
+  gap: clamp(1rem, 5vw, 4rem);
+  max-inline-size: 68rem;
+  min-block-size: 100dvh;
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: var(--bg);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.auth-copy { grid-area: intro; min-inline-size: 0; }
+.auth-brand { margin-block-end: 1.5rem; }
+.auth-copy h1 { font-size: var(--text-title); margin-block: 0 .625rem; }
+.auth-copy p, .auth-card > header p, .auth-renew-note { color: var(--mut); margin-block: .5rem 0; }
+.auth-copy .auth-trust {
+  margin-block-start: 1rem;
+  padding: .625rem .75rem;
+  border-inline-start: 3px solid var(--info);
+  background: var(--info-weak);
+  color: var(--info);
+}
+.auth-trust strong { display: block; margin-block-start: .125rem; }
+.auth-credit { font-size: var(--text-label); }
+.auth-copy .workspace-environment { margin-block-start: .75rem; }
+
+.auth-card {
+  grid-area: sign-in;
+  min-inline-size: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.auth-card > header, .auth-checking { padding: 1rem; }
+.auth-card > header { border-block-end: 1px solid var(--line); }
+.auth-card h2 { margin: 0; font-size: var(--text-section); }
+.auth-checking, .auth-fields, .auth-saved > span { display: grid; gap: .625rem; }
+.auth-checking p { margin: 0; }
+.auth-form { min-inline-size: 0; font-size: var(--text-body); }
+.auth-form-body { display: grid; align-content: start; gap: .75rem; padding: 1rem; }
+.auth-form :is(label.fld > span, input, button) { font-size: var(--text-body); }
+.auth-actions { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem; border-block-start: 1px solid var(--line); }
+.auth-saved { display: grid; gap: .5rem; padding: .75rem; border: 1px solid var(--line); background: var(--surface-2); }
+.auth-saved strong { color: var(--fg); }
+.auth-saved small { color: var(--mut); }
+.auth-form .text-action {
+  justify-self: start;
+  border: 0;
+  padding-inline: 0;
+  background: transparent;
+  color: var(--acc);
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.auth-bio-link { justify-self: start; text-decoration: underline; }
+.auth-message { margin: 0; padding: .5rem .75rem; background: var(--info-weak); color: var(--info); }
+.auth-message > p { margin-block: 0 .5rem; }
+.auth-error { background: var(--bad-weak); color: var(--bad); }
+.auth-form [aria-invalid="true"] { border-color: var(--bad); }
+.auth-landing :focus-visible, .login-renew :focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+:is(.auth-landing, .login-renew) .auth-primary:enabled:focus-visible {
+  outline-color: var(--focus-on-fill);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+@media (forced-colors: active) {
+  :is(.auth-landing, .login-renew) .auth-primary:enabled:focus-visible { outline-color: Highlight; }
+}
+.login-renew[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  inline-size: min(34rem, calc(100% - 1rem));
+  max-block-size: calc(100vh - 1rem);
+  max-block-size: calc(100dvh - 1rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.login-renew::backdrop { background: var(--bg); opacity: .75; }
+.login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  border-block-end: 1px solid var(--line);
+}
+.login-header h2 { margin: 0; }
+.login-renew .auth-form { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-block-size: 0; }
+.login-renew .auth-form-body { min-block-size: 0; overflow: auto; overscroll-behavior: contain; }
+@media (max-width: 48rem) {
+  .auth-landing {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "sign-in" "intro";
+    align-content: start;
+  }
+}
+@media (max-height: 16rem) {
+  .login-renew[open], .login-renew .auth-form { grid-template-rows: auto auto; }
+  .login-renew .auth-form-body { overflow: visible; }
+}

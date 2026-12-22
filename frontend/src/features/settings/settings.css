@@ -1,0 +1,61 @@
+.settings-workspace { display: grid; gap: 1rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.settings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  border-block-end: 1px solid var(--line);
+  padding-block-end: .5rem;
+}
+.settings-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding: .375rem .625rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+}
+.settings-tabs a[aria-current="page"] {
+  color: var(--acc);
+  background: var(--acc-weak);
+  border-color: var(--acc-line);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.settings-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: .75rem;
+}
+.settings-card {
+  min-inline-size: 0;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(.75rem, 2vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.settings-card-wide { grid-column: 1 / -1; }
+.settings-card .workspace-heading h2 { font-size: var(--text-section); }
+.settings-card footer, .settings-stack { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.settings-stack { display: grid; }
+.settings-form-grid, .key-workbench, .settings-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: .75rem;
+  align-items: end;
+}
+.settings-facts { align-items: start; }
+.settings-facts > div { padding: .625rem; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.settings-facts dd { margin: .25rem 0 0; }
+.settings-facts dt, .settings-note { color: var(--mut); }
+.settings-result { grid-column: 1 / -1; font-size: var(--text-body); }
+.settings-result.good { color: var(--ok); }
+.settings-result.bad { color: var(--bad); }
+.settings-card :is(input, select), .settings-card label { min-inline-size: 0; }
+@media (max-width: 46rem) { .settings-stage { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse) { .settings-tabs a { min-block-size: 44px; } }
+@media (forced-colors: active) { .settings-tabs a[aria-current="page"] { border-color: Highlight; } }
